@@ -1,6 +1,11 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { likeBlogAction } from '@/app/actions/blogs'
+import {
+  addToReadingListAction,
+  likeBlogAction,
+} from '@/app/actions/blogs'
 import { getBlogById } from '@/app/services/blogs'
+import { getCurrentUser } from '@/app/services/session'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,10 +21,14 @@ export default async function BlogDetailPage({
     notFound()
   }
 
+  const currentUser = await getCurrentUser()
+  const showAddReadingList =
+    Boolean(currentUser) && currentUser!.id !== blog.userId
+
   return (
     <div
       data-testid="blog-detail"
-      className="bg-white border border-slate-200 rounded p-6 space-y-4"
+      className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-4"
     >
       <h1 data-testid="blog-title" className="text-2xl font-bold">
         {blog.title}
@@ -32,13 +41,24 @@ export default async function BlogDetailPage({
           href={blog.url}
           target="_blank"
           rel="noreferrer"
-          className="text-blue-600 hover:underline"
+          className="text-blue-600 hover:underline break-all"
         >
           {blog.url}
         </a>
       </p>
-      <div className="flex items-center gap-3">
-        <span>{blog.likes} likes</span>
+      {blog.user && (
+        <p className="text-sm text-slate-600">
+          Added by{' '}
+          <Link
+            href={`/users/${blog.user.username}`}
+            className="text-blue-600 hover:underline"
+          >
+            {blog.user.name}
+          </Link>
+        </p>
+      )}
+      <div className="flex items-center gap-3 pt-2">
+        <span className="font-medium">{blog.likes} likes</span>
         <form action={likeBlogAction}>
           <input type="hidden" name="id" value={blog.id} />
           <button
@@ -48,6 +68,18 @@ export default async function BlogDetailPage({
             like
           </button>
         </form>
+        {showAddReadingList && (
+          <form action={addToReadingListAction}>
+            <input type="hidden" name="blogId" value={blog.id} />
+            <button
+              type="submit"
+              data-testid="add-to-reading-list-button"
+              className="bg-emerald-600 text-white px-3 py-1 rounded hover:bg-emerald-700"
+            >
+              add to reading list
+            </button>
+          </form>
+        )}
       </div>
     </div>
   )

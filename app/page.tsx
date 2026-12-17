@@ -1,8 +1,9 @@
+import Welcome from './welcome.mdx'
+
 export default function HomePage() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-3xl font-bold">Blog App</h1>
-      <p>Welcome to the Full Stack Open Next.js blog application.</p>
+    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm markdown">
+      <Welcome />
     </div>
   )
 }

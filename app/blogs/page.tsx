@@ -17,7 +17,7 @@ export default async function BlogsPage({
         <h1 className="text-2xl font-bold">Blogs</h1>
         <Link
           href="/blogs/new"
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 font-medium"
         >
           Create new
         </Link>
@@ -35,7 +35,7 @@ export default async function BlogsPage({
         <button
           type="submit"
           data-testid="search-button"
-          className="bg-slate-700 text-white px-4 py-2 rounded hover:bg-slate-800"
+          className="bg-slate-700 text-white px-4 py-2 rounded hover:bg-slate-800 font-medium"
         >
           search
         </button>
@@ -45,7 +45,7 @@ export default async function BlogsPage({
         {blogs.map((blog) => (
           <li
             key={blog.id}
-            className="bg-white border border-slate-200 rounded p-4 flex items-center justify-between"
+            className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between shadow-sm"
           >
             <div>
               <Link
@@ -56,7 +56,9 @@ export default async function BlogsPage({
               </Link>
               <p className="text-sm text-slate-600">by {blog.author}</p>
             </div>
-            <span className="text-sm text-slate-600">{blog.likes} likes</span>
+            <span className="text-sm font-medium text-slate-600">
+              {blog.likes} likes
+            </span>
           </li>
         ))}
       </ul>
